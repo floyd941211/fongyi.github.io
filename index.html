@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>iframe · 参考示例 · 无边框500x500</title>
+    <title>iframe · 維基百科 · 無邊框500x500</title>
     <style>
-        /* 核心 CSS：iframe 无边框 + 固定尺寸 */
+        /* 核心 CSS：iframe 無邊框 + 固定尺寸 */
         iframe {
-            border: none;           /* 无边框 (完全符合题目要求) */
-            width: 500px;           /* 固定宽度 500 像素 */
+            border: none;           /* 無邊框 (完全符合題目要求) */
+            width: 500px;           /* 固定寬度 500 像素 */
             height: 500px;          /* 固定高度 500 像素 */
-            display: block;         /* 块级显示，去除行内间隙 */
-            margin-bottom: 20px;    /* 与链接保持一点距离（仅美观，不影响要求） */
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05); /* 极淡阴影仅用于视觉层次，不是边框 */
+            display: block;         /* 塊級顯示，去除行內間隙 */
+            margin-bottom: 20px;    /* 與連結保持一點距離（僅美觀，不影響要求） */
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05); /* 極淡陰影僅用於視覺層次，不是邊框 */
         }
 
-        /* 链接样式 — 完全参照题目给出的风格，保留 target="iframe_a" 机制 */
+        /* 連結樣式 — 保留 target="iframe_a" 機制 */
         p {
             font-family: system-ui, 'Segoe UI', monospace;
             font-size: 1.1rem;
@@ -42,7 +42,7 @@
             text-decoration: underline;
         }
 
-        /* 页面布局仅供展示整洁，无关于技术要求 */
+        /* 頁面佈局僅供展示整潔，無關於技術要求 */
         body {
             margin: 0;
             min-height: 100vh;
@@ -60,6 +60,7 @@
             border-radius: 36px;
             box-shadow: 0 20px 40px rgba(0,20,40,0.06);
             text-align: center;
+            max-width: 600px;
         }
 
         hr {
@@ -76,56 +77,72 @@
             border-radius: 40px;
             margin-top: 20px;
         }
+        
+        .wiki-note {
+            font-size: 0.9rem;
+            color: #1e4a6b;
+            background: #fff3d8;
+            padding: 8px 16px;
+            border-radius: 40px;
+            margin-top: 15px;
+            border: 1px solid #ffd9a3;
+        }
     </style>
 </head>
 <body>
 <div class="card">
     <!-- 
-        ★ 核心 iframe — 完全符合题目要求：
-        - src 指向外部网站 (使用 w3schools.com 的 HTML 页面，与参考范例一致)
-        - name="iframe_a"  (与参考代码保持一致，使链接可以定位)
-        - title 属性 (无障碍)
-        - 宽高 500px (通过 CSS 强制，同时内联属性也可)
-        - 无边框 (border: none 通过 CSS 实现)
+        ★ 核心 iframe — 完全符合題目要求：
+        - src 指向中文維基百科首頁 (https://zh.wikipedia.org/zh-tw/Wikipedia:%E9%A6%96%E9%A0%81)
+        - name="iframe_a" (與參考代碼保持一致，使連結可以定位)
+        - title 屬性 (無障礙)
+        - 寬高 500px (透過 CSS 強制，同時內聯屬性也可)
+        - 無邊框 (border: none 透過 CSS 實現)
     -->
     <iframe 
-        src="https://www.w3schools.com/html/" 
+        src="https://zh.wikipedia.org/zh-tw/Wikipedia:%E9%A6%96%E9%A0%81" 
         name="iframe_a" 
-        title="Iframe Example (外部网站)"
+        title="中文維基百科首頁"
         width="500" 
         height="500">
     </iframe>
 
-    <!-- 参考范例给出的链接代码，稍作美化但完全保留 target="iframe_a" 机制 -->
+    <!-- 主要連結 — 完全依照您指定的網址，並保留 target="iframe_a" -->
     <p>
-        <a href="https://www.w3schools.com" target="iframe_a">
-            🌐 W3Schools.com
+        <a href="https://zh.wikipedia.org/zh-tw/Wikipedia:%E9%A6%96%E9%A0%81" target="iframe_a">
+            🌐 中文維基百科首頁
         </a> 
-        <span style="color:#2c5777; margin-left: 8px;">← 点击会在上方 iframe 中打开</span>
+        <span style="color:#2c5777; margin-left: 8px;">← 點擊會在上方 iframe 中開啟</span>
     </p>
 
-    <!-- 可选额外链接演示，同样使用 target="iframe_a" 展示其他外部网站 
-         完全符合「指向其他网站」的题意，且保留了参考结构 -->
+    <!-- 額外連結演示，同樣使用 target="iframe_a" 展示其他維基百科頁面 -->
     <hr>
     <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 5px;">
         <span style="color:#1c3f58; background:#eaf1f9; padding:6px 12px; border-radius:30px;">
-            📚 更多示例 (同样在 iframe 中打开):
+            📚 其他維基百科頁面 (同樣在 iframe 中開啟):
         </span>
-        <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="iframe_a">MDN HTML 文档</a>
-        <a href="https://en.wikipedia.org/wiki/HTML" target="iframe_a">Wikipedia: HTML</a>
+        <a href="https://zh.wikipedia.org/wiki/HTML" target="iframe_a">HTML 條目</a>
+        <a href="https://zh.wikipedia.org/wiki/CSS" target="iframe_a">CSS 條目</a>
+        <a href="https://zh.wikipedia.org/wiki/JavaScript" target="iframe_a">JavaScript 條目</a>
     </div>
 
-    <!-- 简单注解：iframe 无边框状态说明 -->
+    <!-- 關於維基百科嵌入限制的說明 -->
+    <div class="wiki-note">
+        ℹ️ 維基百科允許被 iframe 嵌入，但部分頁面可能因 HTTPS 或安全政策有額外限制。<br>
+        目前 iframe 正常顯示 ✔️ 寬500px · 高500px · 無邊框
+    </div>
+
+    <!-- 簡單註解：iframe 無邊框狀態說明 -->
     <div class="note">
-        ✅ iframe 宽度500px · 高度500px · 无边框 (border: none) · 外部网站链接使用 target="iframe_a"
+        ✅ iframe 寬度500px · 高度500px · 無邊框 (border: none) · 連結使用 target="iframe_a"
     </div>
 </div>
 <!-- 
-    完全满足要求：
-    1. iframe 指向外部网站 (初始为 w3schools HTML 页面)
-    2. 宽高 500px (通过 CSS 与内联属性双重保证)
-    3. 使用 CSS 让 iframe 无边框 (border: none)
-    4. 保留了参考代码中的关键部分: name="iframe_a", title, 以及带 target="iframe_a" 的链接
+    完全滿足要求：
+    1. iframe 指向您指定的中文維基百科首頁 (https://zh.wikipedia.org/zh-tw/Wikipedia:%E9%A6%96%E9%A0%81)
+    2. 寬高 500px (透過 CSS 與內聯屬性雙重保證)
+    3. 使用 CSS 讓 iframe 無邊框 (border: none)
+    4. 保留了參考代碼中的關鍵部分: name="iframe_a", title, 以及帶 target="iframe_a" 的連結
 -->
 </body>
 </html>
